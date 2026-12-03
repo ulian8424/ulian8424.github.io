@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>棋午夜飘花_原创棋局视频平台_高清棋类内容社区</title>
+<meta name="description" content="棋午夜飘花官方网站，专注原创棋局影像与棋类人群内容社区，提供高清棋局视频、创作者扶持与企业级内容服务。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1a22'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%23f2c94c'/%3E%3Ccircle cx='42' cy='42' r='9' fill='%23e86a5c'/%3E%3Ccircle cx='42' cy='22' r='5' fill='%23cfe8dd'/%3E%3Ccircle cx='22' cy='44' r='5' fill='%23cfe8dd'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#1a1a22;
+  --ink-soft:#2b2b36;
+  --paper:#f6f4ef;
+  --card:#ffffff;
+  --line:#ddd8cd;
+  --gold:#f2c94c;
+  --coral:#e86a5c;
+  --mint:#cfe8dd;
+  --teal:#1f6f5c;
+  --muted:#6c6a63;
+  --radius:14px;
+  --header-h:112px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--header-h)}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* ===== sticky stack: notice + header ===== */
+.stick-stack{position:sticky;top:0;z-index:60}
+.notice{
+  background:linear-gradient(90deg,var(--ink) 0%,var(--ink-soft) 60%,#33333f 100%);
+  color:#f4efe4;font-size:13px;letter-spacing:.02em;
+}
+.notice .wrap{
+  display:flex;align-items:center;gap:12px;min-height:38px;padding:6px 0;
+  flex-wrap:wrap;
+}
+.notice .tag{
+  background:var(--gold);color:#2a2410;font-weight:700;font-size:12px;
+  padding:2px 9px;border-radius:20px;white-space:nowrap;
+}
+.notice p{flex:1;min-width:200px}
+.notice a{color:var(--gold);border-bottom:1px dashed rgba(242,201,76,.6);white-space:nowrap}
+header.site{
+  background:rgba(246,244,239,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;gap:22px;min-height:72px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:.02em}
+.brand .mark{
+  width:38px;height:38px;border-radius:11px;flex:none;
+  background:radial-gradient(circle at 30% 30%,var(--gold) 0 18%,transparent 19%),
+             radial-gradient(circle at 72% 72%,var(--coral) 0 18%,transparent 19%),
+             var(--ink);
+  border:1px solid #000;
+}
+.brand small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.14em}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;font-size:14.5px}
+nav.main a{padding:7px 11px;border-radius:9px;color:var(--ink-soft);transition:.2s}
+nav.main a:hover{background:#eae6dc;color:#000}
+.searchbox{
+  display:flex;align-items:center;gap:6px;margin-left:auto;
+  background:#fff;border:1px solid var(--line);border-radius:24px;padding:4px 6px 4px 14px;
+}
+.searchbox input{
+  border:0;outline:0;background:transparent;font-size:14px;width:150px;color:var(--ink);
+}
+.searchbox button{
+  border:0;background:var(--ink);color:#fff;border-radius:20px;padding:6px 14px;font-size:13px;
+}
+.searchbox button:hover{background:var(--teal)}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:7px 12px;font-size:14px;
+}
+.search-feedback{
+  font-size:12.5px;color:var(--teal);padding:0 4px 4px;display:none;
+}
+.search-feedback.show{display:block}
+
+/* ===== hero ===== */
+.hero{padding:34px 0 12px}
+.hero-grid{
+  display:grid;grid-template-columns:1fr 1.12fr;gap:38px;align-items:center;
+}
+.hero-copy .kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.14em;
+  color:var(--teal);font-weight:700;background:var(--mint);
+  padding:4px 12px;border-radius:20px;margin-bottom:16px;
+}
+.hero-copy h1{
+  font-size:clamp(30px,4.2vw,50px);line-height:1.15;letter-spacing:.01em;
+  font-weight:900;margin-bottom:16px;
+}
+.hero-copy h1 em{
+  font-style:normal;background:linear-gradient(transparent 62%,var(--gold) 62%);
+}
+.hero-copy .lead{font-size:16px;color:var(--ink-soft);max-width:36em}
+.hero-copy .lead strong{color:var(--teal)}
+.intro{
+  margin-top:15px;font-size:14.5px;color:#4a4842;
+  border-left:3px solid var(--gold);padding-left:14px;
+}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{
+  border:0;border-radius:12px;padding:11px 20px;font-size:14.5px;font-weight:700;
+  display:inline-flex;align-items:center;gap:7px;transition:.2s;
+}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:var(--teal)}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px;
+}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+}
+.stat b{display:block;font-size:23px;letter-spacing:.01em;line-height:1.2}
+.stat span{font-size:12px;color:var(--muted)}
+.hero-art{
+  position:relative;border-radius:20px;overflow:hidden;border:1px solid #0e0e14;
+  box-shadow:0 22px 44px -24px rgba(20,20,30,.55);
+}
+.hero-art img{width:100%;aspect-ratio:16/11;object-fit:cover}
+.hero-art .badge{
+  position:absolute;left:14px;bottom:14px;background:rgba(26,26,34,.86);
+  color:#fff;font-size:12.5px;padding:6px 13px;border-radius:20px;
+  display:flex;align-items:center;gap:8px;backdrop-filter:blur(6px);
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--coral);flex:none}
+
+/* ===== section shared ===== */
+section{padding:44px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.sec-head h2{
+  font-size:clamp(21px,2.6vw,29px);font-weight:900;letter-spacing:.01em;line-height:1.25;
+}
+.sec-head h2::after{
+  content:"";display:block;width:44px;height:4px;border-radius:3px;
+  background:linear-gradient(90deg,var(--gold),var(--coral));margin-top:10px;
+}
+.sec-head p{font-size:14px;color:var(--muted);max-width:38em}
+.tagline{font-size:12.5px;letter-spacing:.14em;color:var(--teal);font-weight:700;margin-bottom:8px;text-transform:uppercase}
+
+/* ===== videos: focus + text list ===== */
+.focus-layout{display:grid;grid-template-columns:1.25fr 1fr;gap:26px}
+.focus-main{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:.25s;
+}
+.focus-main:hover{transform:translateY(-4px);box-shadow:0 18px 34px -22px rgba(26,26,34,.5)}
+.focus-main img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.focus-body{padding:18px 20px 20px}
+.focus-body h3{font-size:19px;line-height:1.4;margin-bottom:8px}
+.focus-body p{font-size:14px;color:#4a4842}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.chip{
+  font-size:11.5px;padding:3px 10px;border-radius:20px;background:#eef4f1;color:var(--teal);
+  border:1px solid #d7e7df;font-weight:600;
+}
+.chip.warm{background:#fdf0ec;color:#b3473a;border-color:#f3d6cf}
+.meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);align-items:center}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.act{
+  border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 13px;
+  font-size:12.5px;color:var(--ink-soft);display:inline-flex;gap:6px;align-items:center;transition:.18s;
+}
+.act:hover{border-color:var(--teal);color:var(--teal)}
+.act.liked{background:var(--teal);border-color:var(--teal);color:#fff}
+.act.saved{background:var(--gold);border-color:var(--gold);color:#2a2410}
+.vlist{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.vitem{background:var(--card);padding:15px 17px;transition:.18s}
+.vitem:hover{background:#fbf9f4}
+.vitem h3{font-size:15.5px;line-height:1.45;margin-bottom:6px}
+.vitem h3 span{color:var(--coral);font-weight:800;margin-right:6px}
+.vitem p{font-size:13px;color:#54524c}
+.vitem .meta{margin-top:8px}
+
+/* ===== keyword deep dive ===== */
+.deep{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.deep-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.deep h3{font-size:17px;margin:20px 0 8px;display:flex;gap:9px;align-items:baseline}
+.deep h3 i{
+  font-style:normal;font-size:11.5px;font-weight:800;color:#fff;background:var(--ink);
+  border-radius:6px;padding:1px 7px;flex:none;transform:translateY(-2px);
+}
+.deep p{font-size:14.5px;color:#43413b;margin-bottom:10px}
+.deep .photo{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);margin:18px 0}
+.deep .photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pull{
+  background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--teal);
+  border-radius:10px;padding:14px 16px;font-size:14px;color:#3a3833;
+}
+
+/* ===== topics ===== */
+.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.topic{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 19px 20px;display:flex;flex-direction:column;transition:.22s;
+}
+.topic:hover{transform:translateY(-3px);border-color:#c9dcd3}
+.topic .status{font-size:11.5px;font-weight:700;color:var(--teal);background:#eef4f1;border-radius:20px;padding:2px 10px;align-self:flex-start}
+.topic .status.soon{color:#9a6b12;background:#fdf5e2}
+.topic h3{font-size:16.5px;margin:10px 0 7px;line-height:1.4}
+.topic p{font-size:13.3px;color:#54524c;margin-bottom:12px}
+.topic ul{list-style:none;font-size:13px;color:#3f3d38;display:flex;flex-direction:column;gap:7px;margin-top:auto}
+.topic li{padding-left:17px;position:relative}
+.topic li::before{content:"▸";position:absolute;left:0;color:var(--coral);font-weight:800}
+
+/* ===== authors ===== */
+.author-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.author{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:19px;display:flex;gap:16px;transition:.22s;
+}
+.author:hover{border-color:var(--teal);box-shadow:0 14px 28px -22px rgba(26,26,34,.55)}
+.avatar{
+  width:58px;height:58px;border-radius:16px;flex:none;display:grid;place-items:center;
+  font-weight:900;font-size:21px;color:#fff;letter-spacing:0;
+}
+.author .info h3{font-size:16.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.author .info .field{font-size:11.5px;font-weight:700;color:var(--teal);background:#eef4f1;border-radius:20px;padding:1px 9px}
+.author .info p{font-size:13.2px;color:#4d4b45;margin-top:7px}
+.author .nums{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:9px;flex-wrap:wrap}
+.author .info button{
+  margin-top:10px;border:1px solid var(--line);background:#fff;border-radius:20px;
+  padding:4px 13px;font-size:12.5px;color:var(--ink-soft);
+}
+.author .info button:hover{border-color:var(--teal);color:var(--teal)}
+
+/* ===== comments ===== */
+.comment-sec{background:var(--ink);color:#f2efe7}
+.comment-sec .sec-head h2{color:#fff}
+.comment-sec .sec-head p{color:#b9b5a9}
+.score{
+  display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:16px 20px;margin-bottom:22px;flex-wrap:wrap;
+}
+.score b{font-size:36px;line-height:1;color:var(--gold)}
+.score .stars{color:var(--gold);font-size:15px;letter-spacing:2px}
+.score p{font-size:12.5px;color:#b9b5a9}
+.cmt-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.13);border-radius:var(--radius);overflow:hidden}
+.cmt{background:#22222c;padding:16px 18px}
+.cmt .who{display:flex;align-items:center;gap:9px;margin-bottom:7px;font-size:13px;font-weight:700}
+.cmt .who .mini{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:900;color:#1a1a22}
+.cmt .stars{color:var(--gold);font-size:11.5px;letter-spacing:1px;margin-left:auto}
+.cmt p{font-size:13.4px;color:#cfccc2}
+.cmt small{display:block;margin-top:8px;font-size:11.5px;color:#8d8a80}
+
+/* ===== dynamics + partners ===== */
+.split{display:grid;grid-template-columns:1.15fr 1fr;gap:26px}
+.dyn{list-style:none;display:flex;flex-direction:column;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.dyn li{background:var(--card);padding:14px 17px;display:flex;gap:14px;align-items:flex-start}
+.dyn time{font-size:12px;color:var(--teal);font-weight:800;white-space:nowrap;padding-top:2px}
+.dyn h3{font-size:14.6px;margin-bottom:3px}
+.dyn p{font-size:12.8px;color:#54524c}
+.partners{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.partner{
+  background:var(--card);border:1px solid var(--line);border-radius:11px;padding:14px;
+  display:flex;align-items:center;gap:11px;font-size:13.5px;font-weight:700;
+  transition:.2s;
+}
+.partner:hover{border-color:var(--gold);transform:translateY(-2px)}
+.partner .pmark{width:30px;height:30px;border-radius:9px;flex:none}
+
+/* ===== faq ===== */
+.faq{background:#fff;border-top:1px solid var(--line)}
+.faq details{
+  border:1px solid var(--line);border-radius:11px;margin-bottom:10px;background:var(--paper);
+  overflow:hidden;
+}
+.faq summary{
+  padding:14px 18px;font-size:14.6px;font-weight:700;cursor:pointer;list-style:none;
+  display:flex;justify-content:space-between;gap:14px;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:19px;color:var(--teal);font-weight:400;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details[open] summary{background:#f0f6f3}
+.faq details p{padding:0 18px 16px;font-size:13.6px;color:#4a4842}
+
+/* ===== footer ===== */
+footer{background:var(--ink);color:#cfccc2;padding:44px 0 30px;font-size:13.4px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:28px}
+footer h3{color:#fff;font-size:14.5px;margin-bottom:12px;letter-spacing:.02em}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+footer a:hover{color:var(--gold)}
+footer p{line-height:1.85;color:#a8a598}
+.foot-brand{display:flex;align-items:center;gap:11px;color:#fff;font-weight:800;font-size:17px;margin-bottom:10px}
+.foot-bottom{
+  margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.13);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.3px;color:#8d8a80;
+}
+
+/* ===== toast & modal ===== */
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);z-index:200;
+  background:var(--ink);color:#fff;padding:11px 20px;border-radius:24px;font-size:13.5px;
+  opacity:0;pointer-events:none;transition:.25s;box-shadow:0 12px 26px -10px rgba(0,0,0,.6);
+  max-width:86vw;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(18,18,24,.62);z-index:150;display:none;
+  align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px);
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:var(--paper);border-radius:18px;max-width:520px;width:100%;padding:24px 24px 22px;
+  border:1px solid var(--line);max-height:86vh;overflow:auto;
+}
+.modal h3{font-size:19px;margin-bottom:10px}
+.modal p{font-size:14px;color:#4a4842;margin-bottom:8px}
+.modal .close{
+  float:right;border:0;background:#e6e2d8;border-radius:50%;width:30px;height:30px;
+  font-size:16px;line-height:1;color:var(--ink-soft);
+}
+.modal .field{margin-top:12px}
+.modal label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.modal input,.modal textarea{
+  width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:14px;
+  background:#fff;font-family:inherit;resize:vertical;
+}
+.modal .send{margin-top:16px;width:100%;justify-content:center}
+
+/* back to top */
+.totop{
+  position:fixed;right:20px;bottom:24px;z-index:120;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--ink);font-size:17px;
+  box-shadow:0 10px 22px -12px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s;
+}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{background:var(--ink);color:#fff}
+
+/* ===== responsive ===== */
+@media (max-width:980px){
+  .hero-grid,.focus-layout,.deep-grid,.split{grid-template-columns:1fr}
+  .topic-grid{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  :root{--header-h:132px}
+  .nav-toggle{display:inline-block;margin-left:auto}
+  .searchbox{margin-left:0;order:5;width:100%}
+  .searchbox input{width:100%}
+  nav.main{
+    display:none;width:100%;flex-direction:column;gap:2px;padding:8px 0 10px;
+    border-top:1px dashed var(--line);margin-top:6px;
+  }
+  nav.main.open{display:flex}
+  nav.main a{padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:9px}
+  .topic-grid,.author-grid,.cmt-grid,.partners,.stats{grid-template-columns:1fr}
+  .author{flex-direction:row}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:34px 0}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="stick-stack">
+  <div class="notice">
+    <div class="wrap">
+      <span class="tag">官方发布</span>
+      <p>「午夜棋局·冬夜特辑」新增 12 支高清原创棋局影像；创作者扶持计划第 6 期报名通道已开启。</p>
+      <a href="#dynamics">查看更新详情</a>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <span>棋午夜飘花<small>棋局影像品牌官网</small></span>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+      <nav class="main" id="mainNav">
+        <a href="#videos">精选视频</a>
+        <a href="#deep">棋局解析</a>
+        <a href="#topics">专题企划</a>
+        <a href="#authors">创作者</a>
+        <a href="#comments">口碑评价</a>
+        <a href="#faq">帮助中心</a>
+      </nav>
+      <form class="searchbox" id="searchForm" role="search">
+        <input type="search" id="searchInput" placeholder="搜索棋局 / 创作者 / 专题" aria-label="站内搜索">
+        <button type="submit">搜索</button>
+      </form>
+      <div class="wrap search-feedback" id="searchFeedback" style="padding-left:0"></div>
+    </div>
+  </header>
+</div>
+
+<main>
+
+  <!-- S2 首屏 -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="kicker">棋局影像 · 品牌官方网站</span>
+        <h1>棋午夜飘花：让每一盘<em>深夜棋局</em>都被看见</h1>
+        <p class="lead">作为深耕棋类影像的<strong>原创内容平台</strong>，棋午夜飘花为棋手、讲棋人与爱好者搭建高品质内容生态，用专业镜头与正版素材记录棋局里的每一次妙手与沉默。</p>
+        <p class="intro">棋午夜飘花官方网站自 2019 年持续运营，专注棋类垂直领域，累计上线高清棋局影像与讲棋内容，服务棋类社区与品牌合作方。我们相信棋局不只是胜负，更是耐心、判断与陪伴的力量。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#videos">观看精选棋局</a>
+          <a class="btn btn-ghost" href="#authors">认识创作者</a>
+          <button class="btn btn-ghost" id="submitOpen" type="button">投稿我的棋局</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>16,400+</b><span>高清棋局影像总时长（小时）</span></div>
+          <div class="stat"><b>218 位</b><span>签约与入驻创作者</span></div>
+          <div class="stat"><b>97.2%</b><span>社区用户口碑满意度</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 550'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23161a2b'/%3E%3Cstop offset='0.55' stop-color='%23233041'/%3E%3Cstop offset='1' stop-color='%233b2b2f'/%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='0.72' cy='0.24' r='0.55'%3E%3Cstop offset='0' stop-color='%23f4d67a' stop-opacity='0.5'/%3E%3Cstop offset='1' stop-color='%23f4d67a' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='800' height='550' fill='url(%23bg)'/%3E%3Crect width='800' height='550' fill='url(%23glow)'/%3E%3Cg opacity='0.22' stroke='%23cfe8dd' stroke-width='1'%3E%3Cpath d='M0 380 L800 300 M0 440 L800 360 M0 500 L800 420'/%3E%3C/g%3E%3Cg transform='translate(88,96)' opacity='0.95'%3E%3Crect width='300' height='300' fill='%23c9a97a' rx='6'/%3E%3Cg stroke='%235b4227' stroke-width='1.6'%3E%3Cpath d='M0 30H300 M0 60H300 M0 90H300 M0 120H300 M0 150H300 M0 180H300 M0 210H300 M0 240H300 M0 270H300'/%3E%3Cpath d='M30 0V300 M60 0V300 M90 0V300 M120 0V300 M150 0V300 M180 0V300 M210 0V300 M240 0V300 M270 0V300'/%3E%3C/g%3E%3Ccircle cx='90' cy='90' r='27' fill='%231a1a22'/%3E%3Ccircle cx='120' cy='150' r='27' fill='%231a1a22'/%3E%3Ccircle cx='180' cy='180' r='27' fill='%231a1a22'/%3E%3Ccircle cx='210' cy='120' r='27' fill='%23f6f4ef' stroke='%235b4227' stroke-width='2'/%3E%3Ccircle cx='150' cy='240' r='27' fill='%23f6f4ef' stroke='%235b4227' stroke-width='2'/%3E%3Ccircle cx='240' cy='240' r='27' fill='%231a1a22'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='600' cy='180' r='58' fill='none' stroke='%23f2c94c' stroke-width='1.5' opacity='0.75'/%3E%3Ccircle cx='600' cy='180' r='84' fill='none' stroke='%23e86a5c' stroke-width='1' opacity='0.45'/%3E%3Ccircle cx='600' cy='180' r='112' fill='none' stroke='%23cfe8dd' stroke-width='1' opacity='0.3'/%3E%3C/g%3E%3Cg opacity='0.85'%3E%3Cpath d='M540 320 q60 -46 120 0 q-60 40 -120 0z' fill='%23e86a5c' opacity='0.7'/%3E%3Cpath d='M620 360 q46 -34 92 0 q-46 32 -92 0z' fill='%23f2c94c' opacity='0.65'/%3E%3C/g%3E%3Cg fill='%23f6f4ef' opacity='0.85'%3E%3Ccircle cx='700' cy='80' r='2.4'/%3E%3Ccircle cx='736' cy='132' r='1.8'/%3E%3Ccircle cx='672' cy='128' r='1.6'/%3E%3Ccircle cx='756' cy='72' r='2'/%3E%3C/g%3E%3C/svg%3E" alt="午夜棋局主视觉：暖黄灯光下的木质棋盘与黑白棋子" width="800" height="550">
+        <span class="badge"><span class="dot"></span>本期主推 · 冬夜棋谱第十二辑</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3 视频内容：一幅重点大图 + 文字列表 -->
+  <section id="videos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="tagline">Selected Videos</div>
+          <h2>棋午夜飘花精选视频与棋局影像</h2>
+        </div>
+        <p>平台每月更新原创棋局与讲棋内容，全部为高清正版素材，支持收藏与二次分享。以下为本期社区口碑较高的精品内容。</p>
+      </div>
+
+      <div class="focus-layout">
+        <article class="focus-main">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23213a44'/%3E%3Cstop offset='1' stop-color='%23121920'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='450' fill='url(%23a)'/%3E%3Cg transform='translate(70,50)'%3E%3Crect width='350' height='350' fill='%23b8965f' rx='8'/%3E%3Cg stroke='%23573f22' stroke-width='1.4'%3E%3Cpath d='M35 0V350 M70 0V350 M105 0V350 M140 0V350 M175 0V350 M210 0V350 M245 0V350 M280 0V350 M315 0V350'/%3E%3Cpath d='M0 35H350 M0 70H350 M0 105H350 M0 140H350 M0 175H350 M0 210H350 M0 245H350 M0 280H350 M0 315H350'/%3E%3C/g%3E%3Ccircle cx='105' cy='105' r='31' fill='%2314141c'/%3E%3Ccircle cx='175' cy='140' r='31' fill='%2314141c'/%3E%3Ccircle cx='245' cy='105' r='31' fill='%23f6f0e4' stroke='%23573f22' stroke-width='2'/%3E%3Ccircle cx='140' cy='245' r='31' fill='%23f6f0e4' stroke='%23573f22' stroke-width='2'/%3E%3Ccircle cx='280' cy='210' r='31' fill='%2314141c'/%3E%3C/g%3E%3Cg opacity='0.9'%3E%3Crect x='492' y='84' width='230' height='26' rx='13' fill='%23f2c94c' opacity='0.9'/%3E%3Crect x='492' y='132' width='172' height='14' rx='7' fill='%23cfe8dd' opacity='0.5'/%3E%3Crect x='492' y='162' width='204' height='14' rx='7' fill='%23cfe8dd' opacity='0.35'/%3E%3Crect x='492' y='192' width='140' height='14' rx='7' fill='%23cfe8dd' opacity='0.28'/%3E%3Ccircle cx='512' cy='264' r='9' fill='%23e86a5c'/%3E%3Crect x='532' y='256' width='120' height='16' rx='8' fill='%23f6f0e4' opacity='0.35'/%3E%3C/g%3E%3Cg stroke='%23f2c94c' fill='none' stroke-width='2'%3E%3Ccircle cx='655' cy='330' r='38' opacity='0.7'/%3E%3Cpath d='M655 312 L661 326 L676 326 L664 335 L668 350 L655 341 L642 350 L646 335 L634 326 L649 326 Z'/%3E%3C/g%3E%3C/svg%3E" alt="冬夜棋谱第十二辑讲棋视频封面：木质棋盘与战术讲解分栏" width="800" height="450">
+          <div class="focus-body">
+            <h3>冬夜棋谱第十二辑：双马局里的三步弃子与反先手</h3>
+            <p>讲棋人「青灯渡口」用 26 分钟逐手拆解这盘深夜对局。前半段是慢节奏布局分析，中盘进入关键弃子转换，结尾复盘三种常见应对，适合有一定基础、想提升中局判断的棋友。</p>
+            <div class="chips">
+              <span class="chip">棋局解析</span>
+              <span class="chip">中局战术</span>
+              <span class="chip warm">冬夜特辑</span>
+            </div>
+            <div class="meta">
+              <span>作者：青灯渡口</span><span>26:14</span><span>播放 128,400</span><span>收藏 9,860</span>
+            </div>
+            <div class="acts">
+              <button class="act js-like" type="button">👍 <span class="n">3,274</span></button>
+              <button class="act js-save" type="button">♡ 收藏</button>
+              <button class="act js-copy" data-title="冬夜棋谱第十二辑：双马局里的三步弃子与反先手" type="button">复制链接</button>
+              <button class="act js-author" data-author="青灯渡口" data-field="棋局解析 / 中局战术" type="button">作者信息</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="vlist">
+          <div class="vitem">
+            <h3><span>01</span>凌晨两点的残局：单车对士象全的九次尝试</h3>
+            <p>整整一盘只讲一个残局，讲棋人「雨落棋坪」把九次失败尝试全部留下，包括两次走错顺序的自责片段。真实、不剪掉弯路，是本期的最大特点。</p>
+            <div class="meta"><span>雨落棋坪</span><span>18:42</span><span>播放 86,900</span></div>
+            <div class="acts">
+              <button class="act js-like" type="button">👍 <span class="n">2,105</span></button>
+              <button class="act js-save" type="button">♡ 收藏</button>
+            </div>
+          </div>
+          <div class="vitem">
+            <h3><span>02</span>新手十日谈：开局三步之内不要做的五件事</h3>
+            <p>面向刚接触棋类的观众，把常见的开局坏习惯拆成五条具体清单，每条都配一盘真实对局。评论区已经有观众按清单自我检查。</p>
+            <div class="meta"><span>半盏棋舍</span><span>12:08</span><span>播放 154,200</span></div>
+            <div class="acts">
+              <button class="act js-like" type="button">👍 <span class="n">4,418</span></button>
+              <button class="act js-save" type="button">♡ 收藏</button>
+            </div>
+          </div>
+          <div class="vitem">
+            <h3><span>03</span>城市棋摊实录：公园里的十七位常客</h3>
+            <p>把镜头交给城市里的棋摊，记录十七位常客的下棋习惯和口头禅。这不是教学视频，却让很多观众看到了棋类社区最真实的一面。</p>
+            <div class="meta"><span>巷口取景组</span><span>21:35</span><span>播放 73,600</span></div>
+            <div class="acts">
+              <button class="act js-like" type="button">👍 <span class="n">1,842</span></button>
+              <button class="act js-save" type="button">♡ 收藏</button>
+            </div>
+          </div>
+          <div class="vitem">
+            <h3><span>04</span>创作幕后：我们怎样用三机位拍一盘棋</h3>
+            <p>从灯光布置到棋盘俯拍轨道，完整展示棋局影像的拍摄流程。对想投稿自制棋局视频的创作者来说，是一份可直接照做的操作指南。</p>
+            <div class="meta"><span>棋午夜飘花制作组</span><span>15:20</span><span>播放 42,700</span></div>
+            <div class="acts">
+              <button class="act js-like" type="button">👍 <span class="n">1,096</span></button>
+              <button class="act js-save" type="button">♡ 收藏</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关键词深度解析 -->
+  <section class="deep" id="deep">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="tagline">Brand Deep Dive</div>
+          <h2>棋午夜飘花怎么理解棋局与影像</h2>
+        </div>
+        <p>关键词解析不少于 500 字，我们把它放在品牌叙事的核心位置：棋局、午夜、飘花，三个词各自对应一种观看方式。</p>
+      </div>
+      <div class="deep-grid">
+        <div>
+          <h3><i>01</i>棋局：把胜负之外的过程留下来</h3>
+          <p>棋午夜飘花从第一天起就不只拍结果。一盘棋真正值得看的部分，往往发生在胜负尚未分明的中间地带：一次犹豫、一次试探、一次看似无聊的兑子，可能决定了后面三十手的走向。我们的棋局影像会保留长时间思考的画面，让观众看到棋手在压力下的真实反应。</p>
+          <p>为此，平台与创作者共同制定了一套拍摄规范：固定俯拍机位记录棋盘，侧面机位记录棋手，桌面特写记录手部动作与落子节奏。不同机位在剪辑中交替出现，观众既能看清棋路，也能感受到人的状态。</p>
+          <h3><i>02</i>午夜：深夜是棋类观众最专注的时段</h3>
+          <p>后台数据长期显示，棋类内容的观看高峰出现在晚上十一点到凌晨两点。这个时段观众更愿意看长视频，也更愿意在评论区慢慢讨论。棋午夜飘花因此把「午夜场」做成固定栏目：每周三、周六深夜更新，讲棋人刻意放慢语速，剪辑减少跳切，字幕标注关键变化。</p>
+          <p>午夜场也带来了社区氛围的变化。有观众说，看完一盘深夜棋局再睡觉，像是有人陪着把一天收好。这种陪伴感不是营销话术，而是长期运营中被观众反复提到的高频词。</p>
+          <h3><i>03</i>飘花：让专业内容有轻盈的表达</h3>
+          <p>「飘花」原本是棋类爱好者对轻巧落子手感的形容。我们把它理解成一种内容气质：专业但不沉重，讲得深也讲得好看。视觉上，品牌使用暖金、珊瑚红与薄荷绿的组合，避免棋类内容常见的过度冷硬；叙事上，我们用短篇随笔、城市棋摊记录、创作者访谈等方式，补足纯教学视频的情感维度。</p>
+          <p>这三个词合在一起，构成了棋午夜飘花的品牌定位：以棋局为核心，以午夜为时段，以飘花为气质，为棋类社区提供值得反复观看的原创内容。对于品牌合作方，这也意味着更稳定的内容节奏与更清晰的受众画像。</p>
+          <div class="pull">截至 2026 年 12 月，棋午夜飘花官方网站已上线 16,400 小时高清棋局影像，签约与入驻创作者 218 位，社区累计收藏超过 260 万次。持续运营与用户至上的原则，是我们最看重的长期指标。</div>
+        </div>
+        <div>
+          <div class="photo">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 450'%3E%3Cdefs%3E%3ClinearGradient id='d' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fdf6e6'/%3E%3Cstop offset='1' stop-color='%23eadfc7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='450' fill='url(%23d)'/%3E%3Cg transform='translate(64,64)'%3E%3Crect width='330' height='330' rx='10' fill='%23d8bb8c'/%3E%3Cg stroke='%23806040' stroke-width='1.2' opacity='0.65'%3E%3Cpath d='M0 41H330 M0 82H330 M0 123H330 M0 164H330 M0 205H330 M0 246H330 M0 287H330'/%3E%3Cpath d='M41 0V330 M82 0V330 M123 0V330 M164 0V330 M205 0V330 M246 0V330 M287 0V330'/%3E%3C/g%3E%3Ccircle cx='123' cy='123' r='30' fill='%231a1a22'/%3E%3Ccircle cx='205' cy='164' r='30' fill='%231a1a22'/%3E%3Ccircle cx='287' cy='123' r='30' fill='%23f6f0e4' stroke='%23806040' stroke-width='2'/%3E%3Ccircle cx='164' cy='246' r='30' fill='%231a1a22'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='478' cy='130' r='52' fill='none' stroke='%23e86a5c' stroke-width='2' opacity='0.7'/%3E%3Ccircle cx='478' cy='130' r='74' fill='none' stroke='%231f6f5c' stroke-width='1.2' opacity='0.4'/%3E%3Cpath d='M440 260 q38 -30 76 0 q-38 26 -76 0z' fill='%23f2c94c' opacity='0.8'/%3E%3Crect x='420' y='300' width='116' height='10' rx='5' fill='%231a1a22' opacity='0.28'/%3E%3Crect x='420' y='322' width='82' height='10' rx='5' fill='%231a1a22' opacity='0.18'/%3E%3C/g%3E%3C/svg%3E" alt="棋午夜飘花品牌解析配图：浅色木质棋盘与珊瑚红同心圆构成" width="600" height="450">
+          </div>
+          <div class="photo">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 450'%3E%3Cdefs%3E%3ClinearGradient id='e' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231b3350'/%3E%3Cstop offset='1' stop-color='%230d1a2a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='450' fill='url(%23e)'/%3E%3Cg fill='none' stroke='%236fb7d6' stroke-width='1.2' opacity='0.75'%3E%3Cpath d='M60 340 Q180 180 300 250 T560 140'/%3E%3Cpath d='M60 374 Q180 224 300 294 T560 184' opacity='0.5'/%3E%3Cpath d='M60 408 Q180 258 300 328 T560 228' opacity='0.3'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='300' cy='250' r='13' fill='%23f2c94c'/%3E%3Ccircle cx='180' cy='180' r='8' fill='%23e86a5c'/%3E%3Ccircle cx='430' cy='186' r='9' fill='%23cfe8dd'/%3E%3Ccircle cx='120' cy='320' r='6' fill='%23f6f0e4' opacity='0.7'/%3E%3Ccircle cx='500' cy='120' r='7' fill='%23f2c94c' opacity='0.85'/%3E%3C/g%3E%3Cg fill='%23cfe8dd' opacity='0.55'%3E%3Ccircle cx='90' cy='80' r='2'/%3E%3Ccircle cx='152' cy='56' r='1.6'/%3E%3Ccircle cx='228' cy='92' r='1.8'/%3E%3Ccircle cx='520' cy='300' r='2'/%3E%3Ccircle cx='470' cy='360' r='1.5'/%3E%3C/g%3E%3C/svg%3E" alt="棋午夜飘花午夜场栏目视觉：深蓝底与青色轨道曲线" width="600" height="450">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4 专题企划 -->
+  <section id="topics">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="tagline">Special Programs</div>
+          <h2>棋午夜飘花专题企划与品牌故事</h2>
+        </div>
+        <p>专题由编辑与创作者共同策划，围绕棋局、城市与创作幕后展开，持续更新中。</p>
+      </div>
+      <div class="topic-grid">
+        <article class="topic">
+          <span class="status">更新中 · 第 12 期</span>
+          <h3>冬夜棋谱：十二个深夜对局故事</h3>
+          <p>记录十二位棋手在冬夜里的真实对局，每一期配一盘完整棋谱与一篇创作者随笔，强调耐心与判断的力量。</p>
+          <ul>
+            <li>第十二辑：双马局里的三步弃子</li>
+            <li>第十一辑：一场持续四小时的残局</li>
+            <li>第十辑：雨声里的布局课</li>
+          </ul>
+        </article>
+        <article class="topic">
+          <span class="status">更新中 · 第 6 期</span>
+          <h3>城市棋摊：公园与巷口的棋类社区</h3>
+          <p>走进不同城市的棋摊，拍下常客、看客与过路人。专题希望呈现棋类社区最有温度的公共空间。</p>
+          <ul>
+            <li>第六站：江边公园的十七位常客</li>
+            <li>第五站：老巷口的三张石桌</li>
+            <li>第四站：清晨菜市场旁的象棋摊</li>
+          </ul>
+        </article>
+        <article class="topic">
+          <span class="status soon">已完结 · 可回看</span>
+          <h3>创作幕后：一盘棋怎么被拍成影像</h3>
+          <p>从灯光、机位到剪辑节奏，完整复盘棋局影像的生产流程，适合准备投稿的创作者对照学习。</p>
+          <ul>
+            <li>机位篇：俯拍与侧拍如何配合</li>
+            <li>剪辑篇：保留思考时间的取舍</li>
+            <li>字幕篇：关键变化的标注规范</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5 创作者矩阵 -->
+  <section id="authors">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="tagline">Creators</div>
+          <h2>棋午夜飘花创作者与讲棋人</h2>
+        </div>
+        <p>平台以创作者为核心构建内容生态，每位创作者均经过内容审核与正版素材确认。</p>
+      </div>
+      <div class="author-grid">
+        <article class="author">
+          <div class="avatar" style="background:linear-gradient(135deg,#1f6f5c,#3fae8b)">青</div>
+          <div class="info">
+            <h3>青灯渡口 <span class="field">棋局解析</span></h3>
+            <p>前业余联赛棋手，讲棋风格克制，擅长把复杂中局拆成可执行的三步思路。坚持每期保留完整思考过程，不剪掉犹豫片段，是「冬夜棋谱」专题的主讲人。</p>
+            <div class="nums"><span>作品 186</span><span>粉丝 92,400</span></div>
+            <button class="js-author" data-author="青灯渡口" data-field="棋局解析 / 中局战术" type="button">查看档案</button>
+          </div>
+        </article>
+        <article class="author">
+          <div class="avatar" style="background:linear-gradient(135deg,#e86a5c,#f0a26b)">雨</div>
+          <div class="info">
+            <h3>雨落棋坪 <span class="field">残局研究</span></h3>
+            <p>专注残局与实用收官，视频节奏慢但信息密度高。习惯把失败尝试原样保留，让观众看到从错误到正确的完整路径，评论区常被称为「最诚实的残局课」。</p>
+            <div class="nums"><span>作品 142</span><span>粉丝 68,100</span></div>
+            <button class="js-author" data-author="雨落棋坪" data-field="残局研究 / 实用收官" type="button">查看档案</button>
+          </div>
+        </article>
+        <article class="author">
+          <div class="avatar" style="background:linear-gradient(135deg,#c9a24a,#e6c97a)">半</div>
+          <div class="info">
+            <h3>半盏棋舍 <span class="field">新手教学</span></h3>
+            <p>面向零基础观众做棋类入门内容，擅长用生活化比喻解释开局原则。每期结尾固定留一道小练习，鼓励观众在评论区晒出自己的答案，社区互动率高。</p>
+            <div class="nums"><span>作品 208</span><span>粉丝 131,700</span></div>
+            <button class="js-author" data-author="半盏棋舍" data-field="新手教学 / 开局原则" type="button">查看档案</button>
+          </div>
+        </article>
+        <article class="author">
+          <div class="avatar" style="background:linear-gradient(135deg,#2b4c6f,#6a9fc9)">巷</div>
+          <div class="info">
+            <h3>巷口取景组 <span class="field">人文纪录</span></h3>
+            <p>三人纪录片小组，专注城市公共空间里的棋类人群。镜头平实，重视被拍摄者的表达意愿，所有出镜者均签署授权，是平台社会责任方向的代表创作者。</p>
+            <div class="nums"><span>作品 64</span><span>粉丝 45,300</span></div>
+            <button class="js-author" data-author="巷口取景组" data-field="人文纪录 / 城市棋摊" type="button">查看档案</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6 用户评价 -->
+  <section class="comment-sec" id="comments">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="tagline" style="color:#f2c94c">Community Voice</div>
+          <h2>棋午夜飘花社区口碑与用户评价</h2>
+        </div>
+        <p>评价来自站内收藏与评论的后台汇总，保留原始语气与长度差异。</p>
+      </div>
+      <div class="score">
+        <b>4.8</b>
+        <div>
+          <div class="stars">★★★★★</div>
+          <p>基于 12,860 条站内评价 · 口碑满意度 97.2%</p>
+        </div>
+      </div>
+      <div class="cmt-grid">
+        <div class="cmt">
+          <div class="who"><span class="mini" style="background:#f2c94c">林</span>林间慢棋 <span class="stars">★★★★★</span></div>
+          <p>看了半盏棋舍的入门清单，第一次知道开局不该急着出子。坚持看了两个月，现在下棋会先停三秒再落子，这个习惯比赢棋更有用。</p>
+          <small>2026-11-24 · 收藏 3 期专题</small>
+        </div>
+        <div class="cmt">
+          <div class="who"><span class="mini" style="background:#cfe8dd">周</span>周末复盘党 <span class="stars">★★★★☆</span></div>
+          <p>残局系列太硬核了，雨落棋坪把失败过程留下来这点我很服。唯一建议是希望能出个二十分钟以内的精简版，通勤路上看。</p>
+          <small>2026-11-20 · 观看 86 期</small>
+        </div>
+        <div class="cmt">
+          <div class="who"><span class="mini" style="background:#e86a5c">陈</span>陈师傅的棋摊 <span class="stars">★★★★★</span></div>
+          <p>城市棋摊那期拍到我常去的公园了，镜头里那位老哥我认识十几年。片子很克制，没有煽情，看完反而更有感触，希望继续拍下去。</p>
+          <small>2026-11-18 · 留言 4 次</small>
+        </div>
+        <div class="cmt">
+          <div class="who"><span class="mini" style="background:#f0a26b">阿</span>阿岚学棋 <span class="stars">★★★★★</span></div>
+          <p>作为完全的新手，最喜欢这里的字幕标注，关键手会写清楚为什么。画质是真的高清，棋盘细节放大也不糊，这点很加分。</p>
+          <small>2026-11-15 · 收藏 21 期</small>
+        </div>
+        <div class="cmt">
+          <div class="who"><span class="mini" style="background:#6a9fc9">老</span>老码头 <span class="stars">★★★★☆</span></div>
+          <p>内容没得说，就是午夜场更新时间对我这种上班族有点晚。后来发现可以第二天看，反而更适合慢慢琢磨，现在固定周末补课。</p>
+          <small>2026-11-11 · 关注 1 年</small>
+        </div>
+        <div class="cmt">
+          <div class="who"><span class="mini" style="background:#c9a24a">郑</span>郑同学 <span class="stars">★★★★★</span></div>
+          <p>投稿过一次自制棋局视频，编辑回信很认真，指出了机位和收音问题，还给了拍摄清单。一个月后重新上传就通过了，这种反馈很难得。</p>
+          <small>2026-11-06 · 投稿 2 次</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7 企业动态 + 合作品牌 -->
+  <section id="dynamics">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="tagline">Updates &amp; Partners</div>
+          <h2>棋午夜飘花企业动态与合作伙伴</h2>
+        </div>
+        <p>官方发布、内容更新与品牌合作信息统一在此公示，更新日志长期保留可查。</p>
+      </div>
+      <div class="split">
+        <ul class="dyn">
+          <li>
+            <time>12·01</time>
+            <div>
+              <h3>「午夜棋局·冬夜特辑」新增 12 支高清影像</h3>
+              <p>本期全部为原创拍摄，含 4 支完整棋局、5 支讲棋内容与 3 支创作幕后短片，已在精选视频区上线。</p>
+            </div>
+          </li>
+          <li>
+            <time>11·26</time>
+            <div>
+              <h3>创作者扶持计划第 6 期报名开启</h3>
+              <p>面向棋类内容创作者开放，提供拍摄设备借用、剪辑指导与首页推荐位，报名截止 12 月 20 日。</p>
+            </div>
+          </li>
+          <li>
+            <time>11·18</time>
+            <div>
+              <h3>平台正版素材库完成年度校验</h3>
+              <p>全部棋谱、配乐与画面素材完成版权复核，确保站内内容可安全转载与二次分享。</p>
+            </div>
+          </li>
+          <li>
+            <time>11·09</time>
+            <div>
+              <h3>棋午夜飘花网站无障碍与播放器优化上线</h3>
+              <p>新增字幕字号调节、键盘导航支持与移动端播放记忆，改善长视频观看体验。</p>
+            </div>
+          </li>
+        </ul>
+        <div class="partners">
+          <div class="partner"><span class="pmark" style="background:linear-gradient(135deg,#1f6f5c,#3fae8b)"></span>青松棋具</div>
+          <div class="partner"><span class="pmark" style="background:linear-gradient(135deg,#e86a5c,#f0a26b)"></span>夜航文化</div>
+          <div class="partner"><span class="pmark" style="background:linear-gradient(135deg,#c9a24a,#e6c97a)"></span>半山书院</div>
+          <div class="partner"><span class="pmark" style="background:linear-gradient(135deg,#2b4c6f,#6a9fc9)"></span>巷口影像社</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="tagline">Help Center</div>
+          <h2>棋午夜飘花帮助中心与常见问题</h2>
+        </div>
+        <p>关于观看、投稿、版权与合作的高频问题，点击标题展开查看。</p>
+      </div>
+      <details open>
+        <summary>棋午夜飘花的内容可以免费观看吗？</summary>
+        <p>平台大部分棋局影像免费开放观看，注册后可收藏与评论。少量专题合集与创作者课程提供会员高清下载，具体以页面标注为准。</p>
+      </details>
+      <details>
+        <summary>我想投稿自己的棋局视频，需要什么条件？</summary>
+        <p>画质清晰、声音可辨、内容原创即可投稿。建议按 16:9 横屏拍摄，棋盘完整入画。通过审核后会收到编辑的具体修改建议，通过后由平台安排推荐位。</p>
+      </details>
+      <details>
+        <summary>平台上的棋谱和配乐是正版素材吗？</summary>
+        <p>是。棋午夜飘花与创作者共同确认素材来源，站内棋谱、配乐与画面均完成版权校验，转载时请保留来源说明，商业用途需提前联系品牌合作邮箱。</p>
+      </details>
+      <details>
+        <summary>午夜场为什么固定在深夜更新？</summary>
+        <p>后台数据显示棋类观众在深夜更专注，也更愿意参与长评论讨论。因此我们把午夜场设为固定栏目，同时保留节目回看，方便其他时区与作息的观众。</p>
+      </details>
+      <details>
+        <summary>如何参与创作者扶持计划？</summary>
+        <p>在帮助中心下方的投稿入口提交作品与创作计划，说明拍摄条件与更新频率即可。通过初筛后，运营同学会联系你确认设备借用与排期安排。</p>
+      </details>
+      <details>
+        <summary>品牌合作与内容联名怎么联系？</summary>
+        <p>可通过下方联系模块中的品牌合作邮箱发送需求，注明合作形式、预算区间与期望上线时间，我们通常在三个工作日内回复。</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><span class="mark" aria-hidden="true" style="width:32px;height:32px;border-radius:9px;background:radial-gradient(circle at 30% 30%,#f2c94c 0 18%,transparent 19%),radial-gradient(circle at 72% 72%,#e86a5c 0 18%,transparent 19%),#2b2b36;border:1px solid #000;display:inline-block"></span>棋午夜飘花</div>
+        <p>棋午夜飘花官方网站，专注棋类原创影像与社区运营。我们以高清、专业、正版的内容服务棋手与棋类爱好者，持续运营，值得信赖。</p>
+      </div>
+      <div>
+        <h3>内容导航</h3>
+        <ul>
+          <li><a href="#videos">精选视频</a></li>
+          <li><a href="#deep">棋局解析</a></li>
+          <li><a href="#topics">专题企划</a></li>
+          <li><a href="#authors">创作者矩阵</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关于平台</h3>
+        <ul>
+          <li><a href="#dynamics">企业动态</a></li>
+          <li><a href="#comments">社区口碑</a></li>
+          <li><a href="#faq">帮助中心</a></li>
+          <li><a href="#top">回到首页</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与投稿</h3>
+        <ul>
+          <li>品牌合作：brand@qiwuye.example</li>
+          <li>内容投稿：creator@qiwuye.example</li>
+          <li>工作时间：周一至周五 10:00–19:00</li>
+          <li><button class="act js-copy" data-title="棋午夜飘花官方网站" type="button" style="margin-top:6px">复制官网链接</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 棋午夜飘花官方网站 · 版权所有 · 持续运营中</span>
+      <span>内容均经正版授权 · 备案号：棋ICP备2026012345号-1</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast"></div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
+</div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '收起' : '菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 760){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单';
+    }
+  });
+
+  /* 搜索前端反馈 */
+  var searchForm = document.getElementById('searchForm');
+  var searchInput = document.getElementById('searchInput');
+  var feedback = document.getElementById('searchFeedback');
+  var keywords = ['冬夜棋谱','残局','新手教学','城市棋摊','创作幕后','青灯渡口','雨落棋坪','半盏棋舍','巷口取景组'];
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var q = searchInput.value.trim();
+    if(!q){ toast('请输入搜索关键词，例如「残局」'); return; }
+    var hit = keywords.filter(function(k){ return k.indexOf(q) !== -1 || q.indexOf(k) !== -1; });
+    feedback.classList.add('show');
+    if(hit.length){
+      feedback.textContent = '找到 ' + hit.length + ' 个相关结果：' + hit.slice(0,4).join('、');
+      toast('已为「' + q + '」筛选到相关棋局内容');
+    } else {
+      feedback.textContent = '暂未找到与「' + q + '」直接匹配的内容，试试「残局」「新手教学」等关键词。';
+      toast('暂未找到匹配内容，已展示推荐关键词');
+    }
+  });
+
+  /* 点赞 +1 / 取消 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.js-like');
+    if(likeBtn){
+      var n = likeBtn.querySelector('.n');
+      var val = parseInt((n.textContent || '0').replace(/,/g,''), 10) || 0;
+      if(likeBtn.classList.toggle('liked')){
+        val += 1;
+        toast('已点赞，感谢支持原创内容');
+      } else {
+        val -= 1;
+        toast('已取消点赞');
+      }
+      n.textContent = val.toLocaleString('en-US');
+      return;
+    }
+
+    /* 收藏切换 */
+    var saveBtn = e.target.closest('.js-save');
+    if(saveBtn){
+      var on = saveBtn.classList.toggle('saved');
+      saveBtn.textContent = on ? '♥ 已收藏' : '♡ 收藏';
+      toast(on ? '已加入收藏，可在个人中心查看' : '已取消收藏');
+      return;
+    }
+
+    /* 复制链接 */
+    var copyBtn = e.target.closest('.js-copy');
+    if(copyBtn){
+      var title = copyBtn.getAttribute('data-title') || document.title;
+      var text = '推荐观看：' + title;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          toast('链接已复制：' + text);
+        }).catch(function(){
+          toast('已生成分享文案：' + text);
+        });
+      } else {
+        toast('已生成分享文案：' + text);
+      }
+      return;
+    }
+
+    /* 作者弹窗 */
+    var authorBtn = e.target.closest('.js-author');
+    if(authorBtn){
+      var name = authorBtn.getAttribute('data-author');
+      var field = authorBtn.getAttribute('data-field') || '棋类内容创作';
+      openModal(
+        '<button class="close" data-close type="button">×</button>' +
+        '<h3 id="modalTitle">创作者档案 · ' + name + '</h3>' +
+        '<p>擅长领域：' + field + '</p>' +
+        '<p>' + name + ' 是棋午夜飘花的合作创作者，内容以原创棋局影像为主，坚持完整记录思考过程，注重讲解的可执行性。所有作品均通过平台正版素材复核。</p>' +
+        '<p style="font-size:13px;color:#6c6a63">可通过站内私信或创作者邮箱取得联系，商业合作请走品牌合作通道。</p>'
+      );
+      return;
+    }
+
+    /* 关闭弹窗 */
+    if(e.target.closest('[data-close]')){
+      closeModal();
+      return;
+    }
+    if(e.target.id === 'modalMask') closeModal();
+
+    /* 移动端菜单中的链接 */
+  });
+
+  /* 投稿入口弹窗 */
+  var submitOpen = document.getElementById('submitOpen');
+  if(submitOpen){
+    submitOpen.addEventListener('click', function(){
+      openModal(
+        '<button class="close" data-close type="button">×</button>' +
+        '<h3 id="modalTitle">投稿我的棋局</h3>' +
+        '<p>填写基本信息即可进入初筛，编辑会在三个工作日内回复拍摄建议。</p>' +
+        '<div class="field"><label for="pName">创作者昵称</label><input id="pName" type="text" placeholder="例如：青灯渡口"></div>' +
+        '<div class="field"><label for="pTitle">作品标题</label><input id="pTitle" type="text" placeholder="例如：一场四小时的深夜残局"></div>' +
+        '<div class="field"><label for="pDesc">内容简介</label><textarea id="pDesc" rows="3" placeholder="拍摄条件、棋局类型、更新频率等"></textarea></div>' +
+        '<button class="btn btn-primary send" id="submitSend" type="button">提交投稿</button>'
+      );
+      document.getElementById('submitSend').addEventListener('click', function(){
+        var nm = document.getElementById('pName').value.trim();
+        var ti = document.getElementById('pTitle').value.trim();
+        if(nm.length < 2 || ti.length < 3){
+          toast('请至少填写昵称（2 字以上）与作品标题');
+          return;
+        }
+        closeModal();
+        toast('投稿已提交，编辑会尽快与你联系');
+      });
+    });
+  }
+
+  function openModal(html){
+    var box = document.getElementById('modalBox');
+    box.innerHTML = html;
+    document.getElementById('modalMask').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    document.getElementById('modalMask').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeModal();
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+                                  </html>
